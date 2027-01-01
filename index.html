@@ -14,7 +14,8 @@
       --border: #ffffff;
       --border-w: 6px;
       --btn-w: 220px;
-      --stage-w: calc(var(--btn-w) * 3);
+      --gap-w: clamp(1.5rem, 4vw, 4rem);
+      --logo-w: 320px;
     }
 
     * { box-sizing: border-box; }
@@ -23,44 +24,36 @@
       margin: 0;
       min-height: 100svh;
       display: grid;
-      place-items: start center;
-      padding-top: clamp(2.5rem, 8vh, 6rem);
+      place-items: center;
       background: var(--bg);
       color: var(--text);
       font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
 
     main {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: var(--btn-w) minmax(160px, var(--logo-w)) var(--btn-w);
       align-items: center;
-      gap: 2.5rem;
+      justify-content: center;
+      gap: var(--gap-w);
       padding: 1.5rem;
-      width: var(--stage-w);
-      max-width: 100%;
+      width: min(100%, calc(var(--btn-w) * 2 + var(--logo-w) + var(--gap-w) * 2 + 3rem));
     }
 
     .logo {
       display: block;
       width: 100%;
+      max-height: 180px;
       height: auto;
       object-fit: contain;
-    }
-
-    .links {
-      display: flex;
-      flex-wrap: nowrap;
-      justify-content: space-between;
-      gap: var(--btn-w);
-      width: 100%;
+      justify-self: center;
     }
 
     a {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex: 0 0 var(--btn-w);
-      width: var(--btn-w);
+      width: 100%;
       padding: 1.1rem 2rem;
       border-radius: 0;
       border: var(--border-w) solid var(--border);
@@ -85,34 +78,27 @@
       outline-offset: 4px;
     }
 
-    @media (max-width: 720px) {
-      body {
-        padding-top: 2rem;
-      }
-
+    @media (max-width: 820px) {
       main {
+        grid-template-columns: repeat(2, minmax(140px, var(--btn-w)));
+        gap: 1.5rem;
         width: 100%;
       }
 
-      .links {
-        flex-wrap: wrap;
-        gap: 1.25rem;
-      }
-
-      a {
-        flex: 0 1 220px;
-        width: min(220px, 100%);
+      .logo {
+        grid-column: 1 / -1;
+        order: -1;
+        max-width: min(360px, 80vw);
+        margin-bottom: 0.75rem;
       }
     }
   </style>
 </head>
 <body>
   <main>
-    <img src="logo.svg" alt="Logo portfolia" class="logo">
-    <div class="links">
-      <a href="https://www.flickr.com/photos/205284299@N05/" target="_blank" rel="noopener noreferrer">obraz</a>
-      <a href="https://soundcloud.com/mi-muzi" target="_blank" rel="noopener noreferrer">audio</a>
-    </div>
+    <a href="https://www.flickr.com/photos/205284299@N05/" target="_blank" rel="noopener noreferrer">obraz</a>
+    <img src="logo.png" alt="Logo portfolia" class="logo">
+    <a href="https://soundcloud.com/mi-muzi" target="_blank" rel="noopener noreferrer">audio</a>
   </main>
 </body>
 </html>
