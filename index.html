@@ -14,8 +14,7 @@
       --border: #ffffff;
       --border-w: 6px;
       --btn-w: 220px;
-      --gap-w: clamp(1.5rem, 6vw, 5rem);
-      --stage-w: calc(var(--btn-w) * 2 + var(--gap-w));
+      --stage-w: calc(var(--btn-w) * 3);
     }
 
     * { box-sizing: border-box; }
@@ -37,14 +36,13 @@
       align-items: center;
       gap: 2.5rem;
       padding: 1.5rem;
-      width: fit-content;
+      width: var(--stage-w);
       max-width: 100%;
     }
 
     .logo {
       display: block;
       width: 100%;
-      max-height: 180px;
       height: auto;
       object-fit: contain;
     }
@@ -52,8 +50,8 @@
     .links {
       display: flex;
       flex-wrap: nowrap;
-      gap: var(--gap-w);
-      justify-content: center;
+      justify-content: space-between;
+      gap: var(--btn-w);
       width: 100%;
     }
 
@@ -61,8 +59,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      flex: 0 0 var(--btn-w);
       width: var(--btn-w);
-      min-width: var(--btn-w);
       padding: 1.1rem 2rem;
       border-radius: 0;
       border: var(--border-w) solid var(--border);
@@ -87,9 +85,13 @@
       outline-offset: 4px;
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 720px) {
       body {
         padding-top: 2rem;
+      }
+
+      main {
+        width: 100%;
       }
 
       .links {
@@ -98,15 +100,15 @@
       }
 
       a {
-        width: min(var(--btn-w), 100%);
-        min-width: 0;
+        flex: 0 1 220px;
+        width: min(220px, 100%);
       }
     }
   </style>
 </head>
 <body>
   <main>
-    <img src="logo.svg" alt="Logo portfolia" class="logo">
+    <img src="logo.png" alt="Logo portfolia" class="logo">
     <div class="links">
       <a href="https://www.flickr.com/photos/205284299@N05/" target="_blank" rel="noopener noreferrer">obraz</a>
       <a href="https://soundcloud.com/mi-muzi" target="_blank" rel="noopener noreferrer">audio</a>
