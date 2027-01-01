@@ -6,21 +6,12 @@
   <title>Portfolio</title>
   <style>
     :root {
-      --bg: #0c0d10;
-      --text: #f3f4f6;
-      --btn-bg: #171920;
-      --btn-hover: #222631;
-      --border: rgba(255, 255, 255, 0.14);
-    }
-
-    @media (prefers-color-scheme: light) {
-      :root {
-        --bg: #f5f5f7;
-        --text: #111318;
-        --btn-bg: #ffffff;
-        --btn-hover: #eceef2;
-        --border: rgba(17, 19, 24, 0.14);
-      }
+      --bg: #000000;
+      --text: #ffffff;
+      --btn-bg: #ffffff;
+      --btn-hover: #e5e5e5;
+      --btn-text: #000000;
+      --border: #ffffff;
     }
 
     * { box-sizing: border-box; }
@@ -49,13 +40,14 @@
       justify-content: center;
       min-width: 170px;
       padding: 1rem 2rem;
-      border-radius: 999px;
+      border-radius: 0;
       border: 1px solid var(--border);
       background: var(--btn-bg);
-      color: var(--text);
+      color: var(--btn-text);
       text-decoration: none;
+      font-family: "Arial Black", Arial, sans-serif;
       font-size: 1.05rem;
-      font-weight: 600;
+      font-weight: 900;
       letter-spacing: 0.02em;
       transition: transform 0.15s ease, background 0.15s ease;
     }
@@ -66,7 +58,7 @@
     }
 
     a:focus-visible {
-      outline: 2px solid currentColor;
+      outline: 2px solid #ffffff;
       outline-offset: 4px;
     }
   </style>
