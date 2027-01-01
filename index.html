@@ -12,6 +12,7 @@
       --btn-hover: #e5e5e5;
       --btn-text: #000000;
       --border: #ffffff;
+      --btn-w: 170px;
     }
 
     * { box-sizing: border-box; }
@@ -28,7 +29,7 @@
 
     main {
       display: flex;
-      gap: 2.5rem;
+      gap: var(--btn-w);
       padding: 1.5rem;
       flex-wrap: wrap;
       justify-content: center;
@@ -38,7 +39,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 170px;
+      width: var(--btn-w);
+      min-width: var(--btn-w);
       padding: 1rem 2rem;
       border-radius: 0;
       border: 1px solid var(--border);
@@ -60,6 +62,12 @@
     a:focus-visible {
       outline: 2px solid #ffffff;
       outline-offset: 4px;
+    }
+
+    @media (max-width: 560px) {
+      main {
+        gap: 1.5rem;
+      }
     }
   </style>
 </head>
