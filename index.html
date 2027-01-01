@@ -30,8 +30,24 @@
 
     main {
       display: flex;
-      gap: var(--btn-w);
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
       padding: 1.5rem;
+    }
+
+    .logo {
+      display: block;
+      max-width: min(360px, 80vw);
+      max-height: 140px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .links {
+      display: flex;
+      gap: var(--btn-w);
       flex-wrap: wrap;
       justify-content: center;
     }
@@ -67,7 +83,7 @@
     }
 
     @media (max-width: 560px) {
-      main {
+      .links {
         gap: 1.5rem;
       }
     }
@@ -75,8 +91,11 @@
 </head>
 <body>
   <main>
-    <a href="https://www.flickr.com/photos/205284299@N05/" target="_blank" rel="noopener noreferrer">obraz</a>
-    <a href="https://soundcloud.com/mi-muzi" target="_blank" rel="noopener noreferrer">audio</a>
+    <img src="logo.svg" alt="Logo portfolia" class="logo">
+    <div class="links">
+      <a href="https://www.flickr.com/photos/205284299@N05/" target="_blank" rel="noopener noreferrer">obraz</a>
+      <a href="https://soundcloud.com/mi-muzi" target="_blank" rel="noopener noreferrer">audio</a>
+    </div>
   </main>
 </body>
 </html>
