@@ -19,6 +19,7 @@
       --social-size: 44px;
       --social-offset: var(--btn-w);
       --social-track-w: 150px;
+      --desktop-lift: 3.5rem;
       --mobile-gap: 2.25rem;
     }
 
@@ -48,6 +49,12 @@
     .nav-btn--obraz { grid-area: obraz; }
     .nav-btn--audio { grid-area: audio; }
 
+    /* Posune logo i tlačítka výš, zatímco střed tlačítek zůstává v ose displeje */
+    .nav-btn,
+    .brand-stack {
+      transform: translateY(calc(-1 * var(--desktop-lift)));
+    }
+
     .brand-stack {
       grid-area: logo;
       position: relative;
@@ -65,11 +72,12 @@
       object-fit: contain;
     }
 
+    /* Kompenzace --desktop-lift, aby ikony Meta zůstaly na svém místě */
     .social-links {
       position: absolute;
       top: 100%;
       left: 50%;
-      transform: translateX(-50%);
+      transform: translate(-50%, var(--desktop-lift));
       width: min(var(--social-track-w), 100%);
       margin-top: var(--social-offset);
       display: flex;
@@ -128,7 +136,7 @@
 
     .nav-btn:hover {
       background: var(--btn-hover);
-      transform: translateY(-2px);
+      transform: translateY(calc(-1 * var(--desktop-lift) - 2px));
     }
 
     .nav-btn:focus-visible {
@@ -145,8 +153,14 @@
           "social social";
         row-gap: var(--mobile-gap);
         column-gap: 1.25rem;
-        padding: 2rem 1.25rem;
+        padding: 1.25rem 1.25rem 2.25rem;
         width: 100%;
+        transform: translateY(-1.5rem);
+      }
+
+      .nav-btn,
+      .brand-stack {
+        transform: none;
       }
 
       .brand-stack {
@@ -174,6 +188,10 @@
       .nav-btn {
         font-size: clamp(1.4rem, 6vw, 2rem);
         padding: 0.95rem 1rem;
+      }
+
+      .nav-btn:hover {
+        transform: translateY(-2px);
       }
     }
   </style>
