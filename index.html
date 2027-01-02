@@ -145,20 +145,18 @@
         grid-template-columns: repeat(2, minmax(120px, 1fr));
         grid-template-areas:
           "logo logo"
-          "obraz audio";
+          "obraz audio"
+          "social social";
         row-gap: var(--mobile-row-gap);
         column-gap: 1rem;
-        padding: clamp(2.5rem, 12vh, 6rem) 1rem 3rem;
+        padding: clamp(2.5rem, 10vh, 5rem) 1rem 3rem;
         width: 100%;
       }
 
       .brand-stack {
-        grid-column: 1 / -1;
-        order: -1;
-        position: relative;
+        grid-area: logo;
         max-width: min(360px, 80vw);
         justify-self: center;
-        margin-bottom: calc(var(--social-size) * 1.5 + var(--social-offset) + 0.75rem);
       }
 
       .logo {
@@ -171,18 +169,17 @@
       }
 
       .social-links {
-        position: absolute;
-        top: 100%;
-        left: 50%;
-        transform: translateX(-50%);
-        width: min(var(--social-track-w), 100%);
-        margin-top: var(--social-offset);
-        justify-content: space-between;
+        grid-area: social;
+        position: static;
+        transform: none;
+        width: min(200px, 65vw);
+        margin-top: 0;
+        justify-self: center;
       }
 
       .social-link {
-        margin-left: calc(var(--social-size) / -4);
-        margin-right: calc(var(--social-size) / -4);
+        margin-left: 0;
+        margin-right: 0;
       }
     }
   </style>
@@ -193,19 +190,19 @@
 
     <div class="brand-stack">
       <img src="logo.svg" alt="Logo portfolia" class="logo">
-
-      <nav class="social-links" aria-label="Sociální sítě">
-        <a class="social-link" href="https://www.instagram.com/somerepresentation/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-          <img src="Instagram_Glyph_White.svg" alt="">
-        </a>
-
-        <a class="social-link" href="https://www.threads.com/@somerepresentation" target="_blank" rel="noopener noreferrer" aria-label="Threads">
-          <img src="threads-logo-white.svg" alt="">
-        </a>
-      </nav>
     </div>
 
     <a class="nav-btn nav-btn--audio" href="https://soundcloud.com/mi-muzi" target="_blank" rel="noopener noreferrer">audio</a>
+
+    <nav class="social-links" aria-label="Sociální sítě">
+      <a class="social-link" href="https://www.instagram.com/somerepresentation/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <img src="Instagram_Glyph_White.svg" alt="">
+      </a>
+
+      <a class="social-link" href="https://www.threads.com/@somerepresentation" target="_blank" rel="noopener noreferrer" aria-label="Threads">
+        <img src="threads-logo-white.svg" alt="">
+      </a>
+    </nav>
   </main>
 </body>
 </html>
