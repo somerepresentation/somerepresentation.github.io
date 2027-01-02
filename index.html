@@ -145,8 +145,7 @@
         grid-template-columns: repeat(2, minmax(120px, 1fr));
         grid-template-areas:
           "logo logo"
-          "obraz audio"
-          "social social";
+          "obraz audio";
         row-gap: var(--mobile-row-gap);
         column-gap: 1rem;
         padding: clamp(2.5rem, 12vh, 6rem) 1rem 3rem;
@@ -154,14 +153,16 @@
       }
 
       .brand-stack {
-        display: contents;
+        grid-column: 1 / -1;
+        order: -1;
+        position: relative;
+        max-width: min(360px, 80vw);
+        justify-self: center;
+        margin-bottom: calc(var(--social-size) * 1.5 + var(--social-offset) + 0.75rem);
       }
 
       .logo {
-        grid-area: logo;
         max-height: 220px;
-        justify-self: center;
-        max-width: min(360px, 80vw);
       }
 
       .nav-btn {
@@ -170,17 +171,18 @@
       }
 
       .social-links {
-        grid-area: social;
-        position: static;
-        transform: none;
-        width: min(200px, 65vw);
-        margin-top: 0;
-        justify-self: center;
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(var(--social-track-w), 100%);
+        margin-top: var(--social-offset);
+        justify-content: space-between;
       }
 
       .social-link {
-        margin-left: 0;
-        margin-right: 0;
+        margin-left: calc(var(--social-size) / -4);
+        margin-right: calc(var(--social-size) / -4);
       }
     }
   </style>
