@@ -18,6 +18,7 @@
       --logo-w: 520px;
       --social-size: 44px;
       --social-offset: 2rem;
+      --social-track-w: 150px;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -61,8 +62,9 @@
     .social-links {
       position: absolute;
       top: 100%;
-      left: 0;
-      width: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(var(--social-track-w), 100%);
       margin-top: var(--social-offset);
       display: flex;
       align-items: center;
