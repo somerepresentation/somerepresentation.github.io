@@ -17,10 +17,8 @@
       --gap-w: clamp(0.75rem, 2vw, 1.75rem);
       --logo-w: 520px;
       --social-size: 44px;
-      --social-offset: var(--btn-w);
+      --social-offset: 2rem;
       --social-track-w: 150px;
-      --desktop-lift: 3.5rem;
-      --mobile-gap: 2.25rem;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -38,7 +36,6 @@
     main {
       display: grid;
       grid-template-columns: var(--btn-w) minmax(180px, var(--logo-w)) var(--btn-w);
-      grid-template-areas: "obraz logo audio";
       align-items: center;
       justify-content: center;
       gap: var(--gap-w);
@@ -46,17 +43,7 @@
       width: min(100%, calc(var(--btn-w) * 2 + var(--logo-w) + var(--gap-w) * 2 + 3rem));
     }
 
-    .nav-btn--obraz { grid-area: obraz; }
-    .nav-btn--audio { grid-area: audio; }
-
-    /* Posune logo i tlačítka výš, zatímco střed tlačítek zůstává v ose displeje */
-    .nav-btn,
     .brand-stack {
-      transform: translateY(calc(-1 * var(--desktop-lift)));
-    }
-
-    .brand-stack {
-      grid-area: logo;
       position: relative;
       display: flex;
       flex-direction: column;
@@ -72,12 +59,11 @@
       object-fit: contain;
     }
 
-    /* Kompenzace --desktop-lift, aby ikony Meta zůstaly na svém místě */
     .social-links {
       position: absolute;
       top: 100%;
       left: 50%;
-      transform: translate(-50%, var(--desktop-lift));
+      transform: translateX(-50%);
       width: min(var(--social-track-w), 100%);
       margin-top: var(--social-offset);
       display: flex;
@@ -136,7 +122,7 @@
 
     .nav-btn:hover {
       background: var(--btn-hover);
-      transform: translateY(calc(-1 * var(--desktop-lift) - 2px));
+      transform: translateY(-2px);
     }
 
     .nav-btn:focus-visible {
@@ -147,74 +133,42 @@
     @media (max-width: 980px) {
       main {
         grid-template-columns: repeat(2, minmax(140px, var(--btn-w)));
-        grid-template-areas:
-          "logo logo"
-          "obraz audio"
-          "social social";
-        row-gap: var(--mobile-gap);
-        column-gap: 1.25rem;
-        padding: 1.25rem 1.25rem 2.25rem;
+        gap: 1.5rem;
         width: 100%;
-        transform: translateY(-1.5rem);
-      }
-
-      .nav-btn,
-      .brand-stack {
-        transform: none;
       }
 
       .brand-stack {
-        max-width: min(520px, 88vw);
+        grid-column: 1 / -1;
+        order: -1;
+        max-width: min(620px, 90vw);
+        margin-bottom: calc(var(--social-size) * 1.5 + var(--social-offset) + 0.75rem);
       }
 
       .logo {
-        max-height: 260px;
-      }
-
-      .social-links {
-        grid-area: social;
-        position: static;
-        transform: none;
-        width: min(220px, 70vw);
-        margin-top: 0.5rem;
-        justify-self: center;
-      }
-
-      .social-link {
-        margin-left: 0;
-        margin-right: 0;
-      }
-
-      .nav-btn {
-        font-size: clamp(1.4rem, 6vw, 2rem);
-        padding: 0.95rem 1rem;
-      }
-
-      .nav-btn:hover {
-        transform: translateY(-2px);
+        max-height: 320px;
       }
     }
   </style>
 </head>
 <body>
   <main>
-    <a class="nav-btn nav-btn--obraz" href="https://www.flickr.com/photos/205284299@N05/" target="_blank" rel="noopener noreferrer">obraz</a>
+    <a class="nav-btn" href="https://www.flickr.com/photos/205284299@N05/" target="_blank" rel="noopener noreferrer">obraz</a>
 
     <div class="brand-stack">
       <img src="logo.svg" alt="Logo portfolia" class="logo">
+
+      <nav class="social-links" aria-label="Sociální sítě">
+        <a class="social-link" href="https://www.instagram.com/somerepresentation/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <img src="Instagram_Glyph_White.svg" alt="">
+        </a>
+
+        <a class="social-link" href="https://www.threads.com/@somerepresentation" target="_blank" rel="noopener noreferrer" aria-label="Threads">
+          <img src="threads-logo-white.svg" alt="">
+        </a>
+      </nav>
     </div>
 
-    <a class="nav-btn nav-btn--audio" href="https://soundcloud.com/mi-muzi" target="_blank" rel="noopener noreferrer">audio</a>
-
-    <nav class="social-links" aria-label="Sociální sítě">
-      <a class="social-link" href="https://www.instagram.com/somerepresentation/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-        <img src="Instagram_Glyph_White.svg" alt="">
-      </a>
-
-      <a class="social-link" href="https://www.threads.com/@somerepresentation" target="_blank" rel="noopener noreferrer" aria-label="Threads">
-        <img src="threads-logo-white.svg" alt="">
-      </a>
-    </nav>
+    <a class="nav-btn" href="https://soundcloud.com/mi-muzi" target="_blank" rel="noopener noreferrer">audio</a>
   </main>
 </body>
 </html>
