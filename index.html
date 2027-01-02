@@ -19,7 +19,6 @@
       --social-size: 44px;
       --social-offset: 6rem;
       --social-track-w: 170px;
-      --mobile-lift: 4.5rem;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -138,39 +137,51 @@
 
     @media (max-width: 980px) {
       main {
-        grid-template-columns: repeat(2, minmax(140px, var(--btn-w)));
+        grid-template-columns: repeat(2, minmax(120px, 1fr));
         grid-template-areas:
           "logo logo"
-          "obraz audio";
-        gap: 1.5rem;
+          "obraz audio"
+          "social social";
+        row-gap: 2.25rem;
+        column-gap: 1rem;
+        padding: 1.5rem 1rem 2.5rem;
         width: 100%;
       }
 
       .brand-stack {
-        grid-column: 1 / -1;
+        grid-area: logo;
         order: -1;
-        max-width: min(620px, 90vw);
-        margin-bottom: calc(var(--social-size) * 1.5 + var(--social-offset) + 0.75rem);
-        /* Logo posuneme výš a zachováme mezeru nad tlačítky */
-        transform: translateY(calc(-1 * var(--mobile-lift)));
-      }
-
-      .nav-btn {
-        /* Tlačítka zarovnaná na střed obrazovky společně s posunem loga */
-        transform: translateY(calc(-1 * var(--mobile-lift) * 0.45));
-      }
-
-      .nav-btn:hover {
-        transform: translateY(calc(-1 * var(--mobile-lift) * 0.45 - 2px));
-      }
-
-      .social-links {
-        /* Kompenzace posunu .brand-stack, aby ikony Meta zůstaly na původní výšce */
-        transform: translate(-50%, var(--mobile-lift));
+        max-width: min(360px, 80vw);
+        margin-bottom: 0;
+        transform: none;
       }
 
       .logo {
-        max-height: 320px;
+        max-height: 220px;
+      }
+
+      .nav-btn {
+        font-size: clamp(1.35rem, 6vw, 1.9rem);
+        padding: 0.9rem 0.75rem;
+        transform: none;
+      }
+
+      .nav-btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .social-links {
+        grid-area: social;
+        position: static;
+        transform: none;
+        width: min(200px, 65vw);
+        margin-top: 0.25rem;
+        justify-self: center;
+      }
+
+      .social-link {
+        margin-left: 0;
+        margin-right: 0;
       }
     }
   </style>
