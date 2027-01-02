@@ -17,7 +17,7 @@
       --gap-w: clamp(0.75rem, 2vw, 1.75rem);
       --logo-w: 520px;
       --social-size: 44px;
-      --social-gap: 1.5rem;
+      --social-offset: 2rem;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -43,10 +43,10 @@
     }
 
     .brand-stack {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1.25rem;
       width: 100%;
     }
 
@@ -56,15 +56,17 @@
       max-height: 320px;
       height: auto;
       object-fit: contain;
-      justify-self: center;
     }
 
     .social-links {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      margin-top: var(--social-offset);
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: var(--social-gap);
-      padding-top: 0.25rem;
+      justify-content: space-between;
     }
 
     .social-link {
@@ -72,6 +74,8 @@
       align-items: center;
       justify-content: center;
       padding: calc(var(--social-size) / 4);
+      margin-left: calc(var(--social-size) / -4);
+      margin-right: calc(var(--social-size) / -4);
       color: var(--text);
       text-decoration: none;
       border-radius: 12px;
@@ -135,7 +139,7 @@
         grid-column: 1 / -1;
         order: -1;
         max-width: min(620px, 90vw);
-        margin-bottom: 0.75rem;
+        margin-bottom: calc(var(--social-size) * 1.5 + var(--social-offset) + 0.75rem);
       }
 
       .logo {
